@@ -65,12 +65,16 @@ function renderTabs() {
 }
 
 // 現在のシーンの持ち物リストを描画する関数
+// 現在のシーンの持ち物リストを描画する関数
 function renderChecklist() {
     checklistEl.innerHTML = "";
   
     const items = appData.scenes[appData.currentScene];
   
-    items.forEach((item) => {
+    // 元の配列順を壊さずコピーを作り、未チェック（false）を先、チェック済み（true）を後に並べる
+    const sortedItems = items.slice().sort((a, b) => Number(a.checked) - Number(b.checked));
+  
+    sortedItems.forEach((item) => {
       const li = document.createElement("li");
       li.className = item.checked ? "checked" : "";
   
@@ -101,7 +105,6 @@ function renderChecklist() {
   
       // 削除ボタンをクリックしたときの処理
       deleteBtn.addEventListener("click", () => {
-        // クリックされた item.id と違うものだけを残して配列を更新する
         appData.scenes[appData.currentScene] = items.filter(
           (target) => target.id !== item.id
         );
