@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="持ち物チェック">
+  <title>持ち物チェックリスト</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="app-container">
+    <header>
+      <h1>持ち物チェック</h1>
+      <div class="scene-bar">
+        <!-- シーン切り替え用のタブを置く場所 -->
+        <div id="scene-tabs" class="tabs"></div>
+        <!-- 新しいシーンを追加するボタン -->
+        <button id="add-scene-btn" class="add-scene-btn" type="button">＋ 追加</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- 持ち物を追加する入力エリア -->
+      <div class="add-item-box">
+        <input type="text" id="item-input" placeholder="持ち物を追加...">
+        <button id="add-btn">追加</button>
+      </div>
+
+      <!-- 持ち物リストが並ぶエリア -->
+      <ul id="checklist" class="checklist"></ul>
+    </main>
+
+    <footer>
+      <button id="reset-btn" class="reset-btn">チェックをすべて外す</button>
+    </footer>
+  </div>
+
+  <!-- 動きをつけるJavaScriptファイルを読み込む -->
+  <script src="app.js"></script>
+</body>
+</html>

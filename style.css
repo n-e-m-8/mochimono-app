@@ -1,0 +1,198 @@
+/* 画面全体の基本設定 */
+* {
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+    background-color: #f2f2f7; /* iOS風のうすいグレー背景 */
+    color: #1c1c1e;
+  }
+  
+  /* アプリ全体を中央に収める枠（iPadでは最大600px幅で見やすくする） */
+  .app-container {
+    max-width: 600px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* ヘッダー部分 */
+header {
+    padding: 20px 16px 12px;
+    border-bottom: 1px solid #e5e5ea;
+  }
+  
+  h1 {
+    margin: 0 0 12px;
+    font-size: 22px;
+  }
+  
+  /* タブと「＋ 追加」ボタンを横に並べるバー */
+  .scene-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  /* シーン切り替えタブ（増えたら横スクロールできるようにする） */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    flex: 1;
+    padding-bottom: 4px;
+  }
+  
+  .tab {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 20px;
+    background-color: #e5e5ea;
+    color: #3a3a3c;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap; /* 文字が途中で改行されないようにする */
+  }
+  
+  .tab.active {
+    background-color: #007aff;
+    color: #ffffff;
+  }
+  
+  /* 新しいシーンを追加するボタン */
+  .add-scene-btn {
+    padding: 8px 12px;
+    border: 1px dashed #007aff;
+    border-radius: 20px;
+    background-color: #f0f7ff;
+    color: #007aff;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  
+  /* メインエリア */
+  main {
+    padding: 16px;
+    flex: 1;
+  }
+  
+  /* 入力ボックスと追加ボタン */
+  .add-item-box {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  
+  #item-input {
+    flex: 1;
+    padding: 12px 14px;
+    font-size: 16px; /* iPhoneで入力時に画面が自動ズームされるのを防ぐポイント */
+    border: 1px solid #d1d1d6;
+    border-radius: 10px;
+  }
+  
+  #add-btn {
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: #007aff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  
+  /* チェックリスト */
+  .checklist {
+    list-style: none; /* 黒いポツ（・）を消す */
+    margin: 0;
+    padding: 0;
+  }
+  
+  .checklist li {
+    border-bottom: 1px solid #f2f2f7;
+  }
+  
+  .checklist label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 4px;
+    font-size: 17px;
+    cursor: pointer;
+  }
+  
+  .checklist input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+  }
+  
+  /* フッター（リセットボタン） */
+  footer {
+    padding: 16px;
+    border-top: 1px solid #e5e5ea;
+  }
+  
+  .reset-btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #ff3b30; /* iOS風の赤 */
+    background-color: #fff2f2;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  /* チェックが入った項目の文字を少し薄くして取り消し線をつける */
+.checklist li.checked span {
+    color: #8e8e93;
+    text-decoration: line-through;
+  }
+
+/* チェックリストの1行を横並びにする */
+.checklist li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid #f2f2f7;
+  }
+  
+  /* ラベル部分をできるだけ広く取り、タップしやすくする */
+  .checklist label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 4px;
+    font-size: 17px;
+    cursor: pointer;
+    flex: 1;
+  }
+  
+  /* 削除ボタン */
+  .delete-btn {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 8px;
+    background-color: transparent;
+    color: #8e8e93;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  .delete-btn:hover {
+    background-color: #fff2f2;
+    color: #ff3b30;
+  }
